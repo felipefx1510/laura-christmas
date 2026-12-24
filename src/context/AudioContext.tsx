@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { songs } from '../data/songs';
+import { storyConfig } from '../data/storyConfig';
 import type { SongItem } from '../types/retrospective';
 
 interface AudioContextValue {
@@ -26,6 +27,8 @@ const AudioContext = createContext<AudioContextValue | null>(null);
 
 export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const awaitingUnlockRef = useRef(false);
+  const initializedRef = useRef(false);
   const [currentSong, setCurrentSong] = useState<SongItem | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -38,6 +41,8 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const playSongInternal = useCallback((song: SongItem) => {
     const audio = audioRef.current;
     if (!audio) return;
+
+    awaitingUnlockRef.current = false;
 
     if (!song.audioSrc) {
       setCurrentSong(song);
@@ -139,6 +144,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const pause = useCallback(() => {
+    awaitingUnlockRef.current = false;
     audioRef.current?.pause();
     setIsPlaying(false);
   }, []);
@@ -146,6 +152,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const resume = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || !currentSong?.audioSrc) return;
+    awaitingUnlockRef.current = false;
     setIsLoading(true);
     audio
       .play()
@@ -210,6 +217,88 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     audio.volume = volume;
   }, [volume]);
 
+  // Inicia automaticamente por "Drag Path" ao abrir a página,
+  // com fallback para o primeiro gesto do usuário caso o navegador bloqueie autoplay.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || songs.length === 0) return;
+
+    const removeUnlockListeners = () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('touchstart', handleFirstInteraction, true);
+      window.removeEventListener('keydown', handleFirstInteraction, true);
+    };
+
+    const handleFirstInteraction = (e: Event) => {
+      if (!awaitingUnlockRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('[data-audio-control]')) {
+        return;
+      }
+      awaitingUnlockRef.current = false;
+      removeUnlockListeners();
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          setIsLoading(false);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+          setIsLoading(false);
+        });
+    };
+
+    const attachUnlockListeners = () => {
+      window.addEventListener('pointerdown', handleFirstInteraction, true);
+      window.addEventListener('touchstart', handleFirstInteraction, true);
+      window.addEventListener('keydown', handleFirstInteraction, true);
+    };
+
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+      const initialSong =
+        songs.find((s) => s.id === storyConfig.soundtrack.initialSongId) ?? songs[0];
+
+      setCurrentSong(initialSong);
+      setCurrentTime(0);
+      setDuration(0);
+
+      if (!initialSong.audioSrc) {
+        setErrorSongId(initialSong.id);
+        return;
+      }
+
+      setErrorSongId(null);
+      setIsLoading(true);
+      audio.src = initialSong.audioSrc;
+      audio.load();
+
+      audio
+        .play()
+        .then(() => {
+          awaitingUnlockRef.current = false;
+          setIsPlaying(true);
+          setIsLoading(false);
+        })
+        .catch(() => {
+          awaitingUnlockRef.current = true;
+          setIsPlaying(false);
+          setIsLoading(false);
+          attachUnlockListeners();
+        });
+    } else if (awaitingUnlockRef.current) {
+      attachUnlockListeners();
+    }
+
+    return () => {
+      removeUnlockListeners();
+    };
+  }, []);
+
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -221,10 +310,12 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
     const handleCanPlay = () => setIsLoading(false);
     const handlePause = () => setIsPlaying(false);
-    const handlePlay = () => setIsPlaying(true);
+    const handlePlay = () => {
+      awaitingUnlockRef.current = false;
+      setIsPlaying(true);
+    };
     const handleEnded = () => {
-      setIsPlaying(false);
-      setCurrentTime(0);
+      nextSong();
     };
     const handleError = () => {
       setIsPlaying(false);
@@ -249,7 +340,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       audio.removeEventListener('ended', handleEnded);
       audio.removeEventListener('error', handleError);
     };
-  }, [currentSong]);
+  }, [currentSong, nextSong]);
 
   return (
     <AudioContext.Provider
@@ -273,7 +364,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toggleMute,
       }}
     >
-      <audio ref={audioRef} preload="metadata" className="hidden" />
+      <audio ref={audioRef} preload="auto" className="hidden" />
       {children}
     </AudioContext.Provider>
   );

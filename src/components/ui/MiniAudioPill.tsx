@@ -15,6 +15,7 @@ export const MiniAudioPill: React.FC<MiniAudioPillProps> = ({ visible, onOpenSou
     <AnimatePresence>
       {visible && currentSong && (
         <motion.div
+          data-audio-control
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}

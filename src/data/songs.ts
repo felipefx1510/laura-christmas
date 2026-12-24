@@ -7,6 +7,13 @@ import type { SongItem } from '../types/retrospective';
  */
 export const songs: SongItem[] = [
   {
+    id: 'song-11',
+    title: 'Drag Path',
+    artist: 'Twenty One Pilots',
+    audioSrc: '/media/music/11-twenty-one-pilots-drag-path.mp3',
+    // Sem capa embutida no arquivo MP3 — usa capa tipográfica autoral
+  },
+  {
     id: 'song-01',
     title: '3x4 (Ao Vivo)',
     artist: 'Engenheiros do Hawaii',
@@ -76,12 +83,6 @@ export const songs: SongItem[] = [
     artist: 'Twenty One Pilots',
     audioSrc: '/media/music/10-twenty-one-pilots-center-mass.mp3',
     // Sem capa embutida no arquivo MP3 — usa capa tipográfica autoral
-  },
-  {
-    id: 'song-11',
-    title: 'Drag Path',
-    artist: 'Twenty One Pilots',
-    audioSrc: '/media/music/11-twenty-one-pilots-drag-path.mp3',
   },
   {
     id: 'song-12',

@@ -49,7 +49,8 @@ export const storyConfig = {
   soundtrack: {
     eyebrow: 'Capítulo 04 · Áudio',
     title: 'Nossa trilha sonora',
-    subtitle: 'As músicas que acompanharam esse capítulo. Dê play quando quiser ouvir.',
+    subtitle: 'As músicas que acompanharam esse capítulo — começando por Drag Path.',
+    initialSongId: 'song-11',
   },
 
   numbers: {

@@ -99,7 +99,7 @@ export const Chapter04Soundtrack: React.FC = () => {
               )}
 
               {/* Barra de progresso */}
-              <div className="mt-6">
+              <div className="mt-6" data-audio-control>
                 <div className="relative flex items-center">
                   <input
                     type="range"
@@ -125,7 +125,7 @@ export const Chapter04Soundtrack: React.FC = () => {
               </div>
 
               {/* Controles principais */}
-              <div className="mt-5 flex items-center justify-center gap-5">
+              <div className="mt-5 flex items-center justify-center gap-5" data-audio-control>
                 <button
                   type="button"
                   onClick={prevSong}
@@ -162,7 +162,7 @@ export const Chapter04Soundtrack: React.FC = () => {
               </div>
 
               {/* Controle de volume */}
-              <div className="mt-5 flex items-center justify-center gap-2.5 px-6">
+              <div className="mt-5 flex items-center justify-center gap-2.5 px-6" data-audio-control>
                 <button
                   type="button"
                   onClick={toggleMute}
@@ -200,6 +200,7 @@ export const Chapter04Soundtrack: React.FC = () => {
                 <motion.button
                   key={song.id}
                   type="button"
+                  data-audio-control
                   onClick={() => toggleSong(song)}
                   initial={{ opacity: 0, x: 14 }}
                   animate={{ opacity: 1, x: 0 }}
