@@ -10,7 +10,6 @@ import { Chapter01Opening } from './chapters/Chapter01Opening';
 import { Chapter02Beginning } from './chapters/Chapter02Beginning';
 import { Chapter03Moments } from './chapters/Chapter03Moments';
 import { Chapter04Soundtrack } from './chapters/Chapter04Soundtrack';
-import { Chapter05Numbers } from './chapters/Chapter05Numbers';
 import { Chapter06Details } from './chapters/Chapter06Details';
 import { Chapter07Finale } from './chapters/Chapter07Finale';
 
@@ -134,10 +133,8 @@ const RetrospectiveStage: React.FC = () => {
       case 3:
         return <Chapter04Soundtrack />;
       case 4:
-        return <Chapter05Numbers />;
-      case 5:
         return <Chapter06Details />;
-      case 6:
+      case 5:
         return <Chapter07Finale onRestart={() => goTo(0)} onEditingChange={setIsEditingFinale} />;
       default:
         return null;
@@ -167,7 +164,7 @@ const RetrospectiveStage: React.FC = () => {
       <header className="relative z-30 shrink-0 px-4 sm:px-8 pt-3 sm:pt-4 pb-2.5 border-b border-ivory-100/5 bg-cinema-950/70 backdrop-blur-md">
         <div className="max-w-6xl mx-auto">
           {/* Segmentos de progresso estilo Wrapped */}
-          <nav aria-label="Progresso dos capítulos" className="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <nav aria-label="Progresso dos capítulos" className="grid grid-cols-6 gap-1.5 sm:gap-2">
             {storyConfig.chapters.map((chapter, idx) => {
               const isPastOrActive = idx <= chapterIndex;
               const isActive = idx === chapterIndex;

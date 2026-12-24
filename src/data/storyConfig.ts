@@ -16,15 +16,14 @@ export const storyConfig = {
     { id: 1, shortLabel: 'O começo', label: 'O começo' },
     { id: 2, shortLabel: 'Momentos', label: 'Nossos momentos' },
     { id: 3, shortLabel: 'Trilha', label: 'Nossa trilha sonora' },
-    { id: 4, shortLabel: 'Números', label: 'Em números' },
-    { id: 5, shortLabel: 'Detalhes', label: 'Os detalhes' },
-    { id: 6, shortLabel: 'Final', label: 'Mensagem final' },
+    { id: 4, shortLabel: 'Detalhes', label: 'Os detalhes' },
+    { id: 5, shortLabel: 'Final', label: 'Mensagem final' },
   ] satisfies ChapterDefinition[],
 
   opening: {
     eyebrow: 'Retrospectiva · Nov — Dez 2026',
     title: 'Nossa história',
-    subtitle: 'Algumas histórias merecem ser revividas.',
+    subtitle: 'A história de dois emocionados merece ser revivida.',
     ctaLabel: 'Reviver nossos momentos',
     heroPhotoId: 'photo-03',
   },
@@ -53,20 +52,14 @@ export const storyConfig = {
     initialSongId: 'song-11',
   },
 
-  numbers: {
-    eyebrow: 'Capítulo 05 · Em dados reais',
-    title: 'Em números',
-    subtitle: 'Tudo o que pode ser contado a partir das datas e registros reais guardados até aqui.',
-  },
-
   details: {
-    eyebrow: 'Capítulo 06 · Pequenas lembranças',
+    eyebrow: 'Capítulo 05 · Pequenas lembranças',
     title: 'Os detalhes que fazem a diferença',
     subtitle: 'Pequenos marcos reais que deram forma a essa história.',
   },
 
   finale: {
-    eyebrow: 'Capítulo 07 · Encerramento',
+    eyebrow: 'Capítulo 06 · Encerramento',
     featuredMediaId: 'photo-11',
     defaultMessage:
       'Se eu pudesse guardar tudo novamente, escolheria viver cada momento mais uma vez.',
