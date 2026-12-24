@@ -1,7 +1,7 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
-import { useAudio } from '../../context/AudioContext';
+import { useAudio } from '../../context/useAudio';
 
 interface MiniAudioPillProps {
   visible: boolean;
@@ -9,7 +9,8 @@ interface MiniAudioPillProps {
 }
 
 export const MiniAudioPill: React.FC<MiniAudioPillProps> = ({ visible, onOpenSoundtrack }) => {
-  const { currentSong, isPlaying, pause, resume } = useAudio();
+  const { currentSong, isPlaying, isAwaitingUnlock, pause, resume } = useAudio();
+  const awaitingTap = isAwaitingUnlock && !isPlaying;
 
   return (
     <AnimatePresence>
@@ -20,7 +21,9 @@ export const MiniAudioPill: React.FC<MiniAudioPillProps> = ({ visible, onOpenSou
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.25 }}
-          className="inline-flex items-center gap-2 rounded-full border border-champagne-400/25 bg-cinema-900/80 backdrop-blur-md pl-2 pr-3 py-1 max-w-[200px] sm:max-w-[260px]"
+          className={`inline-flex items-center gap-2 rounded-full border bg-cinema-900/80 backdrop-blur-md pl-2 pr-3 py-1 max-w-[220px] sm:max-w-[280px] transition-colors ${
+            awaitingTap ? 'border-champagne-400/55' : 'border-champagne-400/25'
+          }`}
         >
           <button
             type="button"
@@ -50,7 +53,7 @@ export const MiniAudioPill: React.FC<MiniAudioPillProps> = ({ visible, onOpenSou
               </span>
             )}
             <span className="truncate text-[11px] text-ivory-100/90 group-hover:text-champagne-300 transition">
-              {currentSong.title}
+              {awaitingTap ? `Ativar som · ${currentSong.title}` : currentSong.title}
             </span>
           </button>
         </motion.div>

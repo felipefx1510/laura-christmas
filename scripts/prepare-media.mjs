@@ -41,9 +41,9 @@ const musicJobs = [
   { id: 'song-07', match: 'Bilu Bilu', slug: '07-pablo-bilu-bilu' },
   { id: 'song-08', match: 'Poesia Ac', slug: '08-poesia-acustica-6-era-uma-vez' },
   { id: 'song-09', match: 'ABC DA VAQUEJADA', slug: '09-tarcisio-abc-da-vaquejada' },
-  { id: 'song-10', match: 'Center_Mass', slug: '10-twenty-one-pilots-center-mass' },
-  { id: 'song-11', match: 'Drag_Path', slug: '11-twenty-one-pilots-drag-path' },
-  { id: 'song-12', match: 'Robot_Voices', slug: '12-twenty-one-pilots-robot-voices' },
+  { id: 'song-10', match: 'Center Mass', slug: '10-twenty-one-pilots-center-mass' },
+  { id: 'song-11', match: 'Drag Path', slug: '11-twenty-one-pilots-drag-path' },
+  { id: 'song-12', match: 'Robot Voices', slug: '12-twenty-one-pilots-robot-voices' },
 ];
 
 function extractId3Apic(buffer) {
@@ -151,8 +151,9 @@ async function processMusic() {
   console.log('\n=== PROCESSING MUSIC & COVERS ===');
   const availableFiles = fs.readdirSync(MUSIC_SRC).filter((f) => f.toLowerCase().endsWith('.mp3'));
 
+  const norm = (s) => s.toLowerCase().replace(/_/g, ' ');
   for (const job of musicJobs) {
-    const found = availableFiles.find((f) => f.includes(job.match));
+    const found = availableFiles.find((f) => norm(f).includes(norm(job.match)));
     if (!found) {
       throw new Error(`Could not find MP3 matching "${job.match}" in ${MUSIC_SRC}`);
     }

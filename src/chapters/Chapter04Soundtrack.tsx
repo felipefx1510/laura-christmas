@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { songs } from '../data/songs';
 import { storyConfig } from '../data/storyConfig';
-import { useAudio } from '../context/AudioContext';
+import { useAudio } from '../context/useAudio';
 import { VinylArtwork } from '../components/ui/VinylArtwork';
 import { formatDuration } from '../utils/dates';
 
