@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+Thumbs.db
+
+# Pastas brutas originais (as versões otimizadas ficam em public/media/)
+/photos
+/music

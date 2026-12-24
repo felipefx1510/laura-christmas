@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #090708;
+    color: #f6f1ec;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Textura sutil de grão cinematográfico */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+/* Scrollbar discreta dentro dos capítulos */
+.editorial-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 185, 137, 0.22) transparent;
+}
+
+.editorial-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(216, 185, 137, 0.22);
+  border-radius: 9999px;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 185, 137, 0.38);
+}
+
+/* Range input estilizado para o player de áudio */
+input[type='range'].audio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].audio-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(246, 241, 236, 0.16);
+}
+
+input[type='range'].audio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: #ead3ad;
+  border: 2px solid #090708;
+  box-shadow: 0 0 12px rgba(216, 185, 137, 0.55);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].audio-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type='range'].audio-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(246, 241, 236, 0.16);
+}
+
+input[type='range'].audio-slider::-moz-range-thumb {
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: #ead3ad;
+  border: 2px solid #090708;
+  box-shadow: 0 0 12px rgba(216, 185, 137, 0.55);
+}
+
+.photo-frame {
+  box-shadow:
+    0 24px 70px -24px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(246, 241, 236, 0.08);
+}
