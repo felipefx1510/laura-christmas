@@ -24,7 +24,7 @@ export const storyConfig = {
     eyebrow: 'Retrospectiva · Nov — Dez 2026',
     title: 'Nossa história',
     subtitle: 'A história de dois emocionados merece ser revivida.',
-    ctaLabel: 'Reviver nossos momentos',
+    ctaLabel: 'Começar com a nossa música',
     heroPhotoId: 'photo-03',
   },
 
@@ -48,8 +48,8 @@ export const storyConfig = {
   soundtrack: {
     eyebrow: 'Capítulo 04 · Áudio',
     title: 'Nossa trilha sonora',
-    subtitle: 'As músicas que acompanharam esse capítulo — começando por Drag Path.',
-    initialSongId: 'song-11',
+    subtitle: 'As músicas que acompanharam esse capítulo — começando por Robot Voices.\nVolte sempre aqui se quiser reviver esses momentos com músicas diferentes :)',
+    initialSongId: 'song-12',
   },
 
   details: {
@@ -62,8 +62,12 @@ export const storyConfig = {
     eyebrow: 'Capítulo 06 · Encerramento',
     featuredMediaId: 'photo-11',
     defaultMessage:
-      'Se eu pudesse guardar tudo novamente, escolheria viver cada momento mais uma vez.',
-    closingLine: 'Obrigado por fazer parte da minha história. ❤️',
+      'Talvez você não imagine o quanto esses últimos momentos se tornaram especiais para mim.\n\n' +
+      'Esse tempo todinho, entre conversas, risadas, músicas e momentos que vou guardar com carinho, você foi se tornando alguém muito especial :)\n\n' +
+      'Não sei exatamente o que o futuro reserva a dois emocionados, mas sei que gosto muito do que estamos construindo.\n\n' +
+      'Preparei isso para que você pudesse reviver um pouquinho de tudo que já aconteceu e, quem sabe, perceber que ainda temos muitas histórias bonitas para escrever.\n\n' +
+      'Feliz Natal! ❤️',
+    closingLine: 'Obrigado por fazer parte da nossa história. ❤️',
     storageKey: 'nossa-historia-mensagem-final-v1',
     replayLabel: 'Reviver desde o início',
   },

@@ -1,62 +1,30 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, PenLine, RotateCcw, X } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { getMemoryById } from '../data/memories';
 import { storyConfig } from '../data/storyConfig';
 import { CinematicMedia } from '../components/ui/CinematicMedia';
 import { formatLongDate } from '../utils/dates';
 
+const legacyDefaultMessage =
+  'Se eu pudesse guardar tudo novamente, escolheria viver cada momento mais uma vez.';
+
 interface Chapter07FinaleProps {
   onRestart: () => void;
-  onEditingChange: (editing: boolean) => void;
 }
 
-export const Chapter07Finale: React.FC<Chapter07FinaleProps> = ({
-  onRestart,
-  onEditingChange,
-}) => {
+export const Chapter07Finale: React.FC<Chapter07FinaleProps> = ({ onRestart }) => {
   const featured = getMemoryById(storyConfig.finale.featuredMediaId);
-  const [message, setMessage] = useState<string>(() => {
+  const [message] = useState<string>(() => {
     try {
       const saved = window.localStorage.getItem(storyConfig.finale.storageKey);
-      return saved && saved.trim().length > 0 ? saved : storyConfig.finale.defaultMessage;
+      return saved && saved.trim().length > 0 && saved !== legacyDefaultMessage
+        ? saved
+        : storyConfig.finale.defaultMessage;
     } catch {
       return storyConfig.finale.defaultMessage;
     }
   });
-  const [isEditing, setIsEditing] = useState(false);
-  const [draft, setDraft] = useState(message);
-
-  useEffect(() => {
-    onEditingChange(isEditing);
-    return () => onEditingChange(false);
-  }, [isEditing, onEditingChange]);
-
-  const handleSave = () => {
-    const trimmed = draft.trim();
-    const next = trimmed.length > 0 ? trimmed : storyConfig.finale.defaultMessage;
-    setMessage(next);
-    setDraft(next);
-    try {
-      window.localStorage.setItem(storyConfig.finale.storageKey, next);
-    } catch {
-      // ignore storage errors
-    }
-    setIsEditing(false);
-  };
-
-  const handleReset = () => {
-    setMessage(storyConfig.finale.defaultMessage);
-    setDraft(storyConfig.finale.defaultMessage);
-    try {
-      window.localStorage.removeItem(storyConfig.finale.storageKey);
-    } catch {
-      // ignore storage errors
-    }
-    setIsEditing(false);
-  };
-
-  const isCustom = message !== storyConfig.finale.defaultMessage;
 
   return (
     <div className="relative h-full w-full overflow-y-auto editorial-scroll flex items-center justify-center px-5 sm:px-8 lg:px-14 py-6">
@@ -98,7 +66,7 @@ export const Chapter07Finale: React.FC<Chapter07FinaleProps> = ({
           )}
         </motion.div>
 
-        {/* Mensagem final editável */}
+        {/* Mensagem final */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -109,73 +77,11 @@ export const Chapter07Finale: React.FC<Chapter07FinaleProps> = ({
             {storyConfig.finale.eyebrow}
           </p>
 
-          {isEditing ? (
-            <div className="mt-5 rounded-2xl border border-champagne-400/35 bg-cinema-900/90 p-4 sm:p-5 text-left">
-              <label
-                htmlFor="finale-message-editor"
-                className="block text-[11px] tracking-[0.2em] uppercase text-champagne-300/90 mb-2"
-              >
-                Personalize sua declaração
-              </label>
-              <textarea
-                id="finale-message-editor"
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                rows={4}
-                autoFocus
-                className="w-full rounded-xl bg-cinema-950/80 border border-ivory-100/15 p-3.5 font-serif text-xl sm:text-2xl leading-relaxed text-ivory-100 focus:outline-none focus:border-champagne-400/60 resize-none"
-              />
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs text-ivory-300 hover:text-ivory-100 transition px-2 py-1"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Restaurar original</span>
-                </button>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDraft(message);
-                      setIsEditing(false);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-ivory-100/15 px-3.5 py-1.5 text-xs text-ivory-300 hover:text-ivory-100 transition"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                    <span>Cancelar</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSave}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-champagne-300 text-cinema-950 font-medium px-4 py-1.5 text-xs hover:bg-ivory-100 transition"
-                  >
-                    <Check className="w-3.5 h-3.5" />
-                    <span>Salvar</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="mt-5">
-              <blockquote className="font-serif italic text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.2] text-ivory-100 whitespace-pre-line">
-                “{message}”
-              </blockquote>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setDraft(message);
-                  setIsEditing(true);
-                }}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs tracking-wide text-ivory-500 hover:text-champagne-300 transition"
-              >
-                <PenLine className="w-3.5 h-3.5" />
-                <span>{isCustom ? 'Editar minha declaração' : 'Editar declaração'}</span>
-              </button>
-            </div>
-          )}
+          <div className="mt-5">
+            <blockquote className="font-serif italic text-lg sm:text-xl lg:text-2xl leading-snug text-ivory-100 whitespace-pre-line">
+              “{message}”
+            </blockquote>
+          </div>
 
           <div className="mt-8 pt-6 border-t border-ivory-100/12">
             <p className="font-serif text-xl sm:text-2xl text-champagne-300">

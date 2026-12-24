@@ -7,11 +7,11 @@ import type { SongItem } from '../types/retrospective';
  */
 export const songs: SongItem[] = [
   {
-    id: 'song-11',
-    title: 'Drag Path',
+    id: 'song-12',
+    title: 'Robot Voices',
     artist: 'Twenty One Pilots',
-    audioSrc: '/media/music/11-twenty-one-pilots-drag-path.mp3',
-    coverSrc: '/media/covers/11-twenty-one-pilots-drag-path.webp',
+    audioSrc: '/media/music/12-twenty-one-pilots-robot-voices.mp3',
+    coverSrc: '/media/covers/12-twenty-one-pilots-robot-voices.webp',
   },
   {
     id: 'song-01',
@@ -85,10 +85,10 @@ export const songs: SongItem[] = [
     coverSrc: '/media/covers/10-twenty-one-pilots-center-mass.webp',
   },
   {
-    id: 'song-12',
-    title: 'Robot Voices',
+    id: 'song-11',
+    title: 'Drag Path',
     artist: 'Twenty One Pilots',
-    audioSrc: '/media/music/12-twenty-one-pilots-robot-voices.mp3',
-    coverSrc: '/media/covers/12-twenty-one-pilots-robot-voices.webp',
+    audioSrc: '/media/music/11-twenty-one-pilots-drag-path.mp3',
+    coverSrc: '/media/covers/11-twenty-one-pilots-drag-path.webp',
   },
 ];

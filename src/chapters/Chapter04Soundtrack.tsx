@@ -56,7 +56,7 @@ export const Chapter04Soundtrack: React.FC = () => {
           <h2 className="mt-2 font-serif font-medium text-4xl sm:text-5xl text-ivory-100 leading-none">
             {storyConfig.soundtrack.title}
           </h2>
-          <p className="mt-2.5 text-sm text-ivory-300/80 max-w-lg">
+          <p className="mt-2.5 text-sm text-ivory-300/80 max-w-lg whitespace-pre-line">
             {storyConfig.soundtrack.subtitle}
           </p>
         </div>

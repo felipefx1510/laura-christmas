@@ -6,6 +6,7 @@ import convert from 'heic-convert';
 const ROOT = process.cwd();
 const PHOTOS_SRC = path.join(ROOT, 'photos');
 const MUSIC_SRC = path.join(ROOT, 'music');
+const VIDEOS_SRC = path.join(ROOT, 'videos');
 
 const PHOTOS_OUT = path.join(ROOT, 'public', 'media', 'photos');
 const MUSIC_OUT = path.join(ROOT, 'public', 'media', 'music');
@@ -29,6 +30,13 @@ const photoJobs = [
   { id: 'photo-10', src: '20261220_002501.heic', out: '10-2026-12-20.webp', rotate: 0 },
   { id: 'photo-11', src: '20261222_205108.heic', out: '11-2026-12-22.webp', rotate: 0 },
   { id: 'photo-12', src: 'IMG-20261224-WA0002.jpg', out: '12-2026-12-24.webp', rotate: 0 },
+  { id: 'photo-13', src: '20261211_135050.heic', out: '13-2026-12-11-almoco.webp', rotate: 0 },
+  { id: 'photo-14', src: '20261212_184327.heic', out: '14-2026-12-12-jantar.webp', rotate: 0 },
+];
+
+const videoJobs = [
+  { id: 'video-01', src: 'VID_20261213_142627_667.mp4', out: '01-2026-12-13.mp4' },
+  { id: 'video-02', src: '20261220_014625.mp4', out: '02-2026-12-20.mp4' },
 ];
 
 const musicJobs = [
@@ -184,8 +192,26 @@ async function processMusic() {
   }
 }
 
+async function processVideos() {
+  console.log('\n=== PROCESSING VIDEOS ===');
+  for (const job of videoJobs) {
+    const srcPath = path.join(VIDEOS_SRC, job.src);
+    const outPath = path.join(VIDEOS_OUT, job.out);
+
+    if (!fs.existsSync(srcPath)) {
+      throw new Error(`Missing source video: ${srcPath}`);
+    }
+
+    fs.copyFileSync(srcPath, outPath);
+    const { size } = fs.statSync(outPath);
+    const sizeMB = (size / (1024 * 1024)).toFixed(2);
+    console.log(`${job.id} | ${job.out} | ${sizeMB} MB`);
+  }
+}
+
 async function main() {
   await processPhotos();
+  await processVideos();
   await processMusic();
   console.log('\nDone! All media prepared in public/media/');
 }

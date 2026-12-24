@@ -24,10 +24,12 @@ export interface VideoMemory {
   src: string;
   poster?: string;
   date?: string;
+  time?: string;
   description?: string;
   category?: MemoryCategory;
   width?: number;
   height?: number;
+  hasAudio?: boolean;
 }
 
 export type MemoryItem = PhotoMemory | VideoMemory;

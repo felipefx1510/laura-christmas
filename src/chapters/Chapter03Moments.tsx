@@ -11,17 +11,18 @@ interface Chapter03MomentsProps {
   onOpenLightbox: (items: MemoryItem[], index: number) => void;
 }
 
-type FilterOption = 'Todos' | MemoryCategory;
+type FilterOption = 'Todos' | MemoryCategory | 'Vídeos';
 
 export const Chapter03Moments: React.FC<Chapter03MomentsProps> = ({ onOpenLightbox }) => {
   const [filter, setFilter] = useState<FilterOption>('Todos');
 
   const filteredItems = useMemo(() => {
     if (filter === 'Todos') return memories;
+    if (filter === 'Vídeos') return memories.filter((item) => item.type === 'video');
     return memories.filter((item) => item.category === filter);
   }, [filter]);
 
-  const categories: FilterOption[] = ['Todos', 'Nós dois', 'Instantes'];
+  const categories: FilterOption[] = ['Todos', 'Nós dois', 'Instantes', 'Vídeos'];
 
   return (
     <div className="h-full w-full overflow-y-auto editorial-scroll px-4 sm:px-8 lg:px-14 py-6 sm:py-8">
@@ -76,7 +77,7 @@ export const Chapter03Moments: React.FC<Chapter03MomentsProps> = ({ onOpenLightb
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
           {filteredItems.map((item, idx) => {
             const aspectStyle =
-              item.type === 'photo' && item.width && item.height
+              item.width && item.height
                 ? { aspectRatio: `${item.width} / ${item.height}` }
                 : undefined;
 
@@ -119,7 +120,7 @@ export const Chapter03Moments: React.FC<Chapter03MomentsProps> = ({ onOpenLightb
                       {item.date && (
                         <p className="text-[10px] tracking-[0.22em] uppercase text-champagne-300/95">
                           {formatShortDate(item.date)}
-                          {item.type === 'photo' && item.time ? ` · ${item.time}` : ''}
+                          {item.time ? ` · ${item.time}` : ''}
                         </p>
                       )}
                       {item.type === 'photo' && item.caption && (

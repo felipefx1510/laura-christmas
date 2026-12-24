@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AudioProvider } from './context/AudioContext';
+import { useAudio } from './context/useAudio';
 import { storyConfig } from './data/storyConfig';
 import type { MemoryItem } from './types/retrospective';
 import { LightboxModal } from './components/ui/LightboxModal';
@@ -34,13 +35,13 @@ const chapterVariants = {
 };
 
 const RetrospectiveStage: React.FC = () => {
+  const { resume } = useAudio();
   const [chapterIndex, setChapterIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [lightboxState, setLightboxState] = useState<{
     items: MemoryItem[];
     index: number | null;
   }>({ items: [], index: null });
-  const [isEditingFinale, setIsEditingFinale] = useState(false);
 
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -61,6 +62,11 @@ const RetrospectiveStage: React.FC = () => {
     if (chapterIndex > 0) goTo(chapterIndex - 1);
   }, [chapterIndex, goTo]);
 
+  const startStory = useCallback(() => {
+    resume();
+    goTo(1);
+  }, [goTo, resume]);
+
   const openLightbox = useCallback((items: MemoryItem[], index: number) => {
     setLightboxState({ items, index });
   }, []);
@@ -69,10 +75,10 @@ const RetrospectiveStage: React.FC = () => {
     setLightboxState((prev) => ({ ...prev, index: null }));
   }, []);
 
-  // Navegação por teclado (desabilitada quando lightbox ou editor está aberto)
+  // Navegação por teclado (desabilitada quando o lightbox está aberto)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (lightboxState.index !== null || isEditingFinale) return;
+      if (lightboxState.index !== null) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -92,7 +98,7 @@ const RetrospectiveStage: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrev, isEditingFinale, lightboxState.index]);
+  }, [goNext, goPrev, lightboxState.index]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const target = e.target as HTMLElement | null;
@@ -107,7 +113,7 @@ const RetrospectiveStage: React.FC = () => {
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStart.current || lightboxState.index !== null || isEditingFinale) return;
+    if (!touchStart.current || lightboxState.index !== null) return;
     const touch = e.changedTouches[0];
     if (!touch) return;
     const dx = touch.clientX - touchStart.current.x;
@@ -125,7 +131,7 @@ const RetrospectiveStage: React.FC = () => {
   const renderChapter = () => {
     switch (chapterIndex) {
       case 0:
-        return <Chapter01Opening onStart={() => goTo(1)} />;
+        return <Chapter01Opening onStart={startStory} />;
       case 1:
         return <Chapter02Beginning onOpenLightbox={openLightbox} />;
       case 2:
@@ -135,7 +141,7 @@ const RetrospectiveStage: React.FC = () => {
       case 4:
         return <Chapter06Details />;
       case 5:
-        return <Chapter07Finale onRestart={() => goTo(0)} onEditingChange={setIsEditingFinale} />;
+        return <Chapter07Finale onRestart={() => goTo(0)} />;
       default:
         return null;
     }

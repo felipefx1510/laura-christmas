@@ -9,6 +9,9 @@ const getInitialSong = (): SongItem | null =>
 
 export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const volumeRef = useRef(0.85);
+  const volumeMultiplierRef = useRef(1);
+  const volumeFadeFrameRef = useRef<number | null>(null);
   const wantAutoPlayRef = useRef(true);
   const [currentSong, setCurrentSong] = useState<SongItem | null>(() => getInitialSong());
   const [isPlaying, setIsPlaying] = useState(false);
@@ -188,12 +191,50 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const setVolume = useCallback((value: number) => {
     const clamped = Math.min(1, Math.max(0, value));
+    volumeRef.current = clamped;
     setVolumeState(clamped);
     if (audioRef.current) {
-      audioRef.current.volume = clamped;
+      audioRef.current.volume = clamped * volumeMultiplierRef.current;
       audioRef.current.muted = clamped === 0;
     }
     setIsMuted(clamped === 0);
+  }, []);
+
+  const fadeVolumeTo = useCallback((multiplier: number, durationMs = 500) => {
+    const target = Math.min(1, Math.max(0, multiplier));
+    if (volumeFadeFrameRef.current !== null) {
+      cancelAnimationFrame(volumeFadeFrameRef.current);
+      volumeFadeFrameRef.current = null;
+    }
+
+    const start = volumeMultiplierRef.current;
+    const startTime = performance.now();
+    const animate = (now: number) => {
+      const progress = durationMs <= 0 ? 1 : Math.min(1, (now - startTime) / durationMs);
+      const easedProgress = progress * progress * (3 - 2 * progress);
+      const nextMultiplier = start + (target - start) * easedProgress;
+      volumeMultiplierRef.current = nextMultiplier;
+      if (audioRef.current) {
+        audioRef.current.volume = volumeRef.current * nextMultiplier;
+      }
+
+      if (progress < 1) {
+        volumeFadeFrameRef.current = requestAnimationFrame(animate);
+      } else {
+        volumeMultiplierRef.current = target;
+        volumeFadeFrameRef.current = null;
+      }
+    };
+
+    if (durationMs <= 0) {
+      volumeMultiplierRef.current = target;
+      if (audioRef.current) {
+        audioRef.current.volume = volumeRef.current * target;
+      }
+      return;
+    }
+
+    volumeFadeFrameRef.current = requestAnimationFrame(animate);
   }, []);
 
   const toggleMute = useCallback(() => {
@@ -205,12 +246,22 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [isMuted]);
 
   useEffect(() => {
+    volumeRef.current = volume;
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = volume;
+    audio.volume = volume * volumeMultiplierRef.current;
   }, [volume]);
 
-  // Effect 1: Tenta iniciar "Drag Path" na montagem (imune ao React StrictMode).
+  useEffect(
+    () => () => {
+      if (volumeFadeFrameRef.current !== null) {
+        cancelAnimationFrame(volumeFadeFrameRef.current);
+      }
+    },
+    []
+  );
+
+  // Effect 1: Tenta iniciar "Robot Voices" na montagem (imune ao React StrictMode).
   // Não checa `audio.paused` porque `.play()` altera `paused` para `false` antes
   // mesmo do navegador rejeitar o autoplay no F5.
   useEffect(() => {
@@ -359,6 +410,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         nextSong,
         prevSong,
         setVolume,
+        fadeVolumeTo,
         toggleMute,
       }}
     >

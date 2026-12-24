@@ -19,6 +19,7 @@ export interface AudioContextValue {
   nextSong: () => void;
   prevSong: () => void;
   setVolume: (value: number) => void;
+  fadeVolumeTo: (multiplier: number, durationMs?: number) => void;
   toggleMute: () => void;
 }
 
