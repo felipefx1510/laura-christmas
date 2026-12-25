@@ -67,7 +67,7 @@ export const storyConfig = {
       'Não sei exatamente o que o futuro reserva a dois emocionados, mas sei que gosto muito do que estamos construindo.\n\n' +
       'Preparei isso para que você pudesse reviver um pouquinho de tudo que já aconteceu e, quem sabe, perceber que ainda temos muitas histórias bonitas para escrever.\n\n' +
       'Feliz Natal, meu amô! ❤️',
-    closingLine: 'Obrigado por fazer parte da nossa história. ❤️',
+    closingLine: 'Obrigado por ser a melhor parte dessa história ❤️',
     storageKey: 'nossa-historia-mensagem-final-v1',
     replayLabel: 'Reviver desde o início',
   },
