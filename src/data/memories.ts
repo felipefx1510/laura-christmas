@@ -1,4 +1,5 @@
 import type { MemoryItem } from '../types/retrospective';
+import { publicAssetUrl } from '../utils/publicAssetUrl';
 
 /**
  * Acervo real de fotos (e suporte futuro a vídeos).
@@ -10,7 +11,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-01',
     type: 'photo',
-    src: '/media/photos/01-2026-11-24.webp',
+    src: publicAssetUrl('/media/photos/01-2026-11-24.webp'),
     date: '2026-11-24',
     category: 'Instantes',
     width: 1600,
@@ -22,7 +23,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-02',
     type: 'photo',
-    src: '/media/photos/02-2026-12-05.webp',
+    src: publicAssetUrl('/media/photos/02-2026-12-05.webp'),
     date: '2026-12-05',
     category: 'Nós dois',
     width: 1600,
@@ -33,7 +34,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-03',
     type: 'photo',
-    src: '/media/photos/03-2026-12-06-orla.webp',
+    src: publicAssetUrl('/media/photos/03-2026-12-06-orla.webp'),
     date: '2026-12-06',
     time: '17:04',
     category: 'Nós dois',
@@ -45,7 +46,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-04',
     type: 'photo',
-    src: '/media/photos/04-2026-12-06-por-do-sol.webp',
+    src: publicAssetUrl('/media/photos/04-2026-12-06-por-do-sol.webp'),
     date: '2026-12-06',
     time: '17:05',
     category: 'Instantes',
@@ -57,7 +58,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-05',
     type: 'photo',
-    src: '/media/photos/05-2026-12-11.webp',
+    src: publicAssetUrl('/media/photos/05-2026-12-11.webp'),
     date: '2026-12-11',
     category: 'Instantes',
     width: 1600,
@@ -68,7 +69,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-13',
     type: 'photo',
-    src: '/media/photos/13-2026-12-11-almoco.webp',
+    src: publicAssetUrl('/media/photos/13-2026-12-11-almoco.webp'),
     date: '2026-12-11',
     time: '13:50',
     category: 'Instantes',
@@ -80,7 +81,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-06',
     type: 'photo',
-    src: '/media/photos/06-2026-12-12.webp',
+    src: publicAssetUrl('/media/photos/06-2026-12-12.webp'),
     date: '2026-12-12',
     category: 'Nós dois',
     width: 1920,
@@ -91,7 +92,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-14',
     type: 'photo',
-    src: '/media/photos/14-2026-12-12-jantar.webp',
+    src: publicAssetUrl('/media/photos/14-2026-12-12-jantar.webp'),
     date: '2026-12-12',
     time: '18:43',
     category: 'Instantes',
@@ -103,7 +104,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'video-01',
     type: 'video',
-    src: '/media/videos/01-2026-12-13.mp4',
+    src: publicAssetUrl('/media/videos/01-2026-12-13.mp4'),
     date: '2026-12-13',
     time: '14:26',
     category: 'Instantes',
@@ -114,7 +115,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-07',
     type: 'photo',
-    src: '/media/photos/07-2026-12-14.webp',
+    src: publicAssetUrl('/media/photos/07-2026-12-14.webp'),
     date: '2026-12-14',
     category: 'Instantes',
     width: 767,
@@ -125,7 +126,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-08',
     type: 'photo',
-    src: '/media/photos/08-lanche.webp',
+    src: publicAssetUrl('/media/photos/08-lanche.webp'),
     // Sem data confirmada no arquivo original
     category: 'Instantes',
     width: 941,
@@ -136,7 +137,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-09',
     type: 'photo',
-    src: '/media/photos/09-2026-12-16.webp',
+    src: publicAssetUrl('/media/photos/09-2026-12-16.webp'),
     date: '2026-12-05',
     category: 'Instantes',
     width: 1600,
@@ -147,7 +148,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-10',
     type: 'photo',
-    src: '/media/photos/10-2026-12-20.webp',
+    src: publicAssetUrl('/media/photos/10-2026-12-20.webp'),
     date: '2026-12-20',
     time: '00:25',
     category: 'Nós dois',
@@ -159,7 +160,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'video-02',
     type: 'video',
-    src: '/media/videos/02-2026-12-20.mp4',
+    src: publicAssetUrl('/media/videos/02-2026-12-20.mp4'),
     date: '2026-12-20',
     time: '01:46',
     category: 'Instantes',
@@ -170,7 +171,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-11',
     type: 'photo',
-    src: '/media/photos/11-2026-12-22.webp',
+    src: publicAssetUrl('/media/photos/11-2026-12-22.webp'),
     date: '2026-12-22',
     time: '20:51',
     category: 'Nós dois',
@@ -182,7 +183,7 @@ export const memories: MemoryItem[] = [
   {
     id: 'photo-12',
     type: 'photo',
-    src: '/media/photos/12-2026-12-24.webp',
+    src: publicAssetUrl('/media/photos/12-2026-12-24.webp'),
     date: '2026-12-05',
     category: 'Instantes',
     width: 1280,
