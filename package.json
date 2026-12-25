@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "prepare:media": "node scripts/prepare-media.mjs",
+    "optimize:media": "node scripts/optimize-media.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview"

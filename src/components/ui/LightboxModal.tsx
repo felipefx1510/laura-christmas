@@ -231,6 +231,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   controls
                   autoPlay
                   playsInline
+                  preload="metadata"
                   loop={activeItem.hasAudio === false}
                   onPlay={handleVideoPlay}
                   className="max-h-[70dvh] max-w-full rounded-xl photo-frame"

@@ -555,8 +555,8 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toggleMute,
       }}
     >
-      <audio ref={audioRef} preload="auto" className="hidden" />
-      <audio ref={transitionAudioRef} preload="auto" className="hidden" />
+      <audio ref={audioRef} preload="none" className="hidden" />
+      <audio ref={transitionAudioRef} preload="none" className="hidden" />
       {children}
     </AudioContext.Provider>
   );

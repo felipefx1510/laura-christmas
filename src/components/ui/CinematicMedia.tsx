@@ -40,11 +40,11 @@ export const CinematicMedia: React.FC<CinematicMediaProps> = ({
         className={`relative overflow-hidden bg-cinema-900 ${onClick ? 'cursor-zoom-in' : ''} ${className}`}
       >
         <video
-          src={`${item.src}#t=0.1`}
+          src={item.src}
           poster={item.poster}
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           onError={() => setFailed(true)}
           className={`w-full h-full object-cover pointer-events-none ${imgClassName}`}
         />
