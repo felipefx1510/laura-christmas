@@ -13,6 +13,7 @@ export interface AudioContextValue {
   errorSongId: string | null;
   toggleSong: (song: SongItem) => void;
   selectSong: (song: SongItem, autoPlay?: boolean) => void;
+  transitionTo: (song: SongItem, seconds: number, durationMs?: number) => void;
   pause: () => void;
   resume: () => void;
   seek: (seconds: number) => void;

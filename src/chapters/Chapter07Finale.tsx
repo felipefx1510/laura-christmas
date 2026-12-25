@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { getMemoryById } from '../data/memories';
 import { storyConfig } from '../data/storyConfig';
 import { CinematicMedia } from '../components/ui/CinematicMedia';
 import { formatLongDate } from '../utils/dates';
+import { songs } from '../data/songs';
+import { useAudio } from '../context/useAudio';
 
 const legacyDefaultMessage =
   'Se eu pudesse guardar tudo novamente, escolheria viver cada momento mais uma vez.';
+const FINALE_SONG_ID = 'song-12';
+const FINALE_SONG_START_TIME = 159;
 
 interface Chapter07FinaleProps {
   onRestart: () => void;
@@ -15,6 +19,8 @@ interface Chapter07FinaleProps {
 
 export const Chapter07Finale: React.FC<Chapter07FinaleProps> = ({ onRestart }) => {
   const featured = getMemoryById(storyConfig.finale.featuredMediaId);
+  const { transitionTo } = useAudio();
+  const transitionRequestedRef = useRef(false);
   const [message] = useState<string>(() => {
     try {
       const saved = window.localStorage.getItem(storyConfig.finale.storageKey);
@@ -25,6 +31,13 @@ export const Chapter07Finale: React.FC<Chapter07FinaleProps> = ({ onRestart }) =
       return storyConfig.finale.defaultMessage;
     }
   });
+
+  useEffect(() => {
+    if (transitionRequestedRef.current) return;
+    transitionRequestedRef.current = true;
+    const finaleSong = songs.find((song) => song.id === FINALE_SONG_ID);
+    if (finaleSong) transitionTo(finaleSong, FINALE_SONG_START_TIME);
+  }, [transitionTo]);
 
   return (
     <div className="relative h-full w-full overflow-y-auto editorial-scroll flex items-center justify-center px-5 sm:px-8 lg:px-14 py-6">

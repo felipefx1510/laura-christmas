@@ -9,9 +9,12 @@ const getInitialSong = (): SongItem | null =>
 
 export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const transitionAudioRef = useRef<HTMLAudioElement | null>(null);
   const volumeRef = useRef(0.85);
   const volumeMultiplierRef = useRef(1);
   const volumeFadeFrameRef = useRef<number | null>(null);
+  const transitionFrameRef = useRef<number | null>(null);
+  const transitionIdRef = useRef(0);
   const wantAutoPlayRef = useRef(true);
   const [currentSong, setCurrentSong] = useState<SongItem | null>(() => getInitialSong());
   const [isPlaying, setIsPlaying] = useState(false);
@@ -23,7 +26,25 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [isMuted, setIsMuted] = useState(false);
   const [errorSongId, setErrorSongId] = useState<string | null>(null);
 
+  const cancelAudioTransition = useCallback(() => {
+    transitionIdRef.current += 1;
+    if (transitionFrameRef.current !== null) {
+      cancelAnimationFrame(transitionFrameRef.current);
+      transitionFrameRef.current = null;
+    }
+
+    const active = audioRef.current;
+    const secondary = transitionAudioRef.current;
+    const activeVolume = volumeRef.current * volumeMultiplierRef.current;
+    if (active) active.volume = activeVolume;
+    if (secondary && secondary !== active) {
+      secondary.pause();
+      secondary.volume = activeVolume;
+    }
+  }, []);
+
   const playSongInternal = useCallback((song: SongItem) => {
+    cancelAudioTransition();
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -60,10 +81,11 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setIsPlaying(false);
         setIsLoading(false);
       });
-  }, []);
+  }, [cancelAudioTransition]);
 
   const selectSong = useCallback(
     (song: SongItem, autoPlay = false) => {
+      cancelAudioTransition();
       const audio = audioRef.current;
       if (!audio) return;
 
@@ -92,11 +114,127 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
       }
     },
-    [currentSong, isPlaying, playSongInternal]
+    [cancelAudioTransition, currentSong, isPlaying, playSongInternal]
+  );
+
+  const transitionTo = useCallback(
+    (song: SongItem, seconds: number, durationMs = 650) => {
+      const outgoing = audioRef.current;
+      const incoming = transitionAudioRef.current;
+      if (!outgoing || !incoming || !song.audioSrc || !Number.isFinite(seconds)) return;
+
+      if (
+        currentSong?.id === song.id &&
+        Math.abs(outgoing.currentTime - seconds) < 0.5 &&
+        !outgoing.paused
+      ) {
+        return;
+      }
+
+      cancelAudioTransition();
+      if (volumeFadeFrameRef.current !== null) {
+        cancelAnimationFrame(volumeFadeFrameRef.current);
+        volumeFadeFrameRef.current = null;
+      }
+      const transitionId = ++transitionIdRef.current;
+
+      incoming.pause();
+      incoming.volume = 0;
+      incoming.muted = outgoing.muted;
+      incoming.src = song.audioSrc;
+      incoming.load();
+      setIsLoading(true);
+
+      let settled = false;
+      const cleanupListeners = () => {
+        incoming.removeEventListener('loadedmetadata', handleLoadedMetadata);
+        incoming.removeEventListener('error', handleError);
+      };
+      const handleError = () => {
+        if (settled) return;
+        if (transitionId !== transitionIdRef.current) {
+          cleanupListeners();
+          return;
+        }
+        settled = true;
+        cleanupListeners();
+        setIsLoading(false);
+        setErrorSongId(song.id);
+        console.error('Não foi possível carregar a faixa da transição.', incoming.error);
+      };
+      const handleLoadedMetadata = () => {
+        if (settled) return;
+        if (transitionId !== transitionIdRef.current) {
+          cleanupListeners();
+          return;
+        }
+        settled = true;
+        cleanupListeners();
+        incoming.currentTime = Math.max(
+          0,
+          Math.min(seconds, incoming.duration || seconds)
+        );
+        incoming.volume = 0;
+
+        incoming
+          .play()
+          .then(() => {
+            if (transitionId !== transitionIdRef.current) {
+              incoming.pause();
+              return;
+            }
+
+            incoming.muted = outgoing.muted;
+            audioRef.current = incoming;
+            transitionAudioRef.current = outgoing;
+            wantAutoPlayRef.current = false;
+            setIsAwaitingUnlock(false);
+            setCurrentSong({ ...song });
+            setCurrentTime(incoming.currentTime);
+            setDuration(Number.isFinite(incoming.duration) ? incoming.duration : 0);
+            setErrorSongId(null);
+            setIsPlaying(true);
+            setIsLoading(false);
+
+            const startTime = performance.now();
+            const incomingVolume = volumeRef.current * volumeMultiplierRef.current;
+            const outgoingVolume = outgoing.volume;
+            const animateCrossfade = (now: number) => {
+              const progress =
+                durationMs <= 0 ? 1 : Math.min(1, (now - startTime) / durationMs);
+              const easedProgress = progress * progress * (3 - 2 * progress);
+              outgoing.volume = outgoingVolume * (1 - easedProgress);
+              incoming.volume = incomingVolume * easedProgress;
+
+              if (progress < 1) {
+                transitionFrameRef.current = requestAnimationFrame(animateCrossfade);
+              } else {
+                outgoing.pause();
+                outgoing.volume = incomingVolume;
+                transitionFrameRef.current = null;
+              }
+            };
+
+            transitionFrameRef.current = requestAnimationFrame(animateCrossfade);
+          })
+          .catch((error: unknown) => {
+            if (transitionId !== transitionIdRef.current) return;
+            setIsLoading(false);
+            setErrorSongId(song.id);
+            console.error('Não foi possível reproduzir a faixa da transição.', error);
+          });
+      };
+
+      incoming.addEventListener('loadedmetadata', handleLoadedMetadata);
+      incoming.addEventListener('error', handleError);
+      if (incoming.readyState >= 1) handleLoadedMetadata();
+    },
+    [cancelAudioTransition, currentSong]
   );
 
   const toggleSong = useCallback(
     (song: SongItem) => {
+      cancelAudioTransition();
       const audio = audioRef.current;
       if (!audio) return;
 
@@ -132,17 +270,19 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       playSongInternal(song);
     },
-    [currentSong, errorSongId, isPlaying, playSongInternal]
+    [cancelAudioTransition, currentSong, errorSongId, isPlaying, playSongInternal]
   );
 
   const pause = useCallback(() => {
+    cancelAudioTransition();
     wantAutoPlayRef.current = false;
     setIsAwaitingUnlock(false);
     audioRef.current?.pause();
     setIsPlaying(false);
-  }, []);
+  }, [cancelAudioTransition]);
 
   const resume = useCallback(() => {
+    cancelAudioTransition();
     const audio = audioRef.current;
     if (!audio || !currentSong?.audioSrc) return;
     wantAutoPlayRef.current = false;
@@ -160,7 +300,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setIsPlaying(false);
         setIsLoading(false);
       });
-  }, [currentSong]);
+  }, [cancelAudioTransition, currentSong]);
 
   const seek = useCallback((seconds: number) => {
     const audio = audioRef.current;
@@ -404,6 +544,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         errorSongId,
         toggleSong,
         selectSong,
+        transitionTo,
         pause,
         resume,
         seek,
@@ -415,6 +556,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }}
     >
       <audio ref={audioRef} preload="auto" className="hidden" />
+      <audio ref={transitionAudioRef} preload="auto" className="hidden" />
       {children}
     </AudioContext.Provider>
   );
