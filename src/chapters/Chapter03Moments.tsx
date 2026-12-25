@@ -94,10 +94,14 @@ export const Chapter03Moments: React.FC<Chapter03MomentsProps> = ({ onOpenLightb
                 }}
                 className="break-inside-avoid group relative rounded-2xl overflow-hidden photo-frame bg-cinema-900"
               >
-                <div
+                <button
+                  type="button"
                   style={aspectStyle}
                   onClick={() => onOpenLightbox(filteredItems, idx)}
-                  className="relative w-full cursor-zoom-in overflow-hidden"
+                  aria-label={`Abrir ${item.type === 'video' ? 'vídeo' : 'foto'}${
+                    item.date ? ` de ${formatShortDate(item.date)}` : ''
+                  }`}
+                  className="relative block w-full cursor-zoom-in overflow-hidden text-left"
                 >
                   <CinematicMedia
                     item={item}
@@ -135,7 +139,7 @@ export const Chapter03Moments: React.FC<Chapter03MomentsProps> = ({ onOpenLightb
                       )}
                     </figcaption>
                   )}
-                </div>
+                </button>
               </motion.figure>
             );
           })}

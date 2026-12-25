@@ -243,7 +243,7 @@ const RetrospectiveStage: React.FC = () => {
             type="button"
             onClick={goPrev}
             disabled={chapterIndex === 0}
-            className="inline-flex items-center gap-2 rounded-full border border-ivory-100/12 px-4 py-2 text-xs tracking-[0.12em] uppercase text-ivory-300 hover:text-ivory-100 hover:border-champagne-400/40 disabled:opacity-30 disabled:pointer-events-none transition"
+            className="inline-flex items-center justify-center gap-2 min-h-11 rounded-full border border-ivory-100/12 px-4 py-2.5 text-xs tracking-[0.12em] uppercase text-ivory-300 hover:text-ivory-100 hover:border-champagne-400/40 disabled:opacity-30 disabled:pointer-events-none transition"
           >
             <ChevronLeft className="w-4 h-4" />
             <span className="hidden sm:inline">Anterior</span>
@@ -271,7 +271,7 @@ const RetrospectiveStage: React.FC = () => {
             type="button"
             onClick={goNext}
             disabled={chapterIndex === TOTAL_CHAPTERS - 1}
-            className="inline-flex items-center gap-2 rounded-full border border-champagne-400/35 bg-wine-900/30 px-4 sm:px-5 py-2 text-xs tracking-[0.12em] uppercase text-ivory-100 hover:bg-champagne-300 hover:text-cinema-950 hover:border-champagne-300 disabled:opacity-30 disabled:pointer-events-none transition"
+            className="inline-flex items-center justify-center gap-2 min-h-11 rounded-full border border-champagne-400/35 bg-wine-900/30 px-4 sm:px-5 py-2.5 text-xs tracking-[0.12em] uppercase text-ivory-100 hover:bg-champagne-300 hover:text-cinema-950 hover:border-champagne-300 disabled:opacity-30 disabled:pointer-events-none transition"
           >
             <span>{chapterIndex === 0 ? 'Começar' : 'Próximo'}</span>
             <ChevronRight className="w-4 h-4" />

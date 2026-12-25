@@ -24,7 +24,7 @@ export const storyConfig = {
     eyebrow: 'Retrospectiva · Nov — Dez 2026',
     title: 'Nossa história',
     subtitle: 'A história de dois emocionados merece ser revivida.',
-    ctaLabel: 'Começar com a nossa música',
+    ctaLabel: 'Começar a retrospectiva',
     heroPhotoId: 'photo-03',
   },
 

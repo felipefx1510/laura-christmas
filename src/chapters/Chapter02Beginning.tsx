@@ -68,7 +68,7 @@ export const Chapter02Beginning: React.FC<Chapter02BeginningProps> = ({ onOpenLi
                   <figcaption className="mt-3 flex items-center justify-between text-xs tracking-[0.16em] uppercase text-ivory-300/80 px-1">
                     <span>{formatLongDate(photo.date)}</span>
                     <span className="text-champagne-400/80">
-                      {idx === 0 ? 'Primeira foto humana kkkk' : 'Primeira foto juntos'}
+                      {idx === 0 ? 'Primeira foto que ela enviou' : 'Primeira foto juntos'}
                     </span>
                   </figcaption>
                 )}

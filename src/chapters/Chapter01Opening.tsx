@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { getMemoryById } from '../data/memories';
 import { storyConfig } from '../data/storyConfig';
 import { CinematicMedia } from '../components/ui/CinematicMedia';
-import { formatLongDate } from '../utils/dates';
+import { formatShortDate } from '../utils/dates';
 
 interface Chapter01OpeningProps {
   onStart: () => void;
@@ -80,7 +80,7 @@ export const Chapter01Opening: React.FC<Chapter01OpeningProps> = ({ onStart }) =
             <motion.figure
               animate={{ x: parallax.x, y: parallax.y }}
               transition={{ type: 'spring', stiffness: 70, damping: 18, mass: 0.6 }}
-              className="relative w-full max-w-[300px] sm:max-w-[350px] lg:max-w-[400px]"
+              className="opening-compact-photo relative w-[220px] sm:w-[300px] lg:w-[400px] sm:max-w-[350px] lg:max-w-[400px]"
             >
               {/* Moldura dourada deslocada sutilmente */}
               <div className="absolute -inset-2.5 sm:-inset-3.5 rounded-[1.5rem] border border-champagne-400/20 pointer-events-none translate-x-2 translate-y-2" />
@@ -94,8 +94,8 @@ export const Chapter01Opening: React.FC<Chapter01OpeningProps> = ({ onStart }) =
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cinema-950/70 via-transparent to-transparent" />
                 {hero.date && (
-                  <figcaption className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] tracking-[0.2em] uppercase text-ivory-100/85">
-                    <span>{formatLongDate(hero.date)}</span>
+                  <figcaption className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.2em] uppercase text-ivory-100/85">
+                    <span>{formatShortDate(hero.date)}</span>
                     {hero.type === 'photo' && hero.time && (
                       <span className="text-champagne-300/90">{hero.time}</span>
                     )}
